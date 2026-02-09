@@ -78,3 +78,7 @@ class GLMReorganizer(BaseReorganizer):
         lines.append("</tool_call>")
 
         return '\n'.join(lines)
+
+    def _get_tool_format(self) -> str:
+        """Return the tool format for GLM reorganizer."""
+        return 'glm'

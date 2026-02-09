@@ -1,5 +1,5 @@
-python3 main.py /home/lixiang/myworkspace/split_trajectory/data/xml \
--o /home/lixiang/myworkspace/split_trajectory/output/xml_glm47 -pf xml -rf glm
+python3 main.py data/glm47 --output output/output_with_tools --parser-format glm --reorganizer-format xml \
+  --tool-prompt tool_prompt/glm_sample.txt --tool-prompt-source-format glm --tool-prompt-target-format xml --tool-prompt-mode prepend
 
-python3 main.py /home/lixiang/myworkspace/split_trajectory/data/glm47 \
--o /home/lixiang/myworkspace/split_trajectory/output/glm47_xml -pf glm -rf xml
+python3 main.py data/glm47 --output output/output_no_tools --parser-format glm --reorganizer-format xml \
+  --tool-prompt tool_prompt/glm_sample.txt --tool-prompt-target-format empty --tool-prompt-mode prepend

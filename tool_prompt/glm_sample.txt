@@ -1,0 +1,13 @@
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "get_weather", "description": "Get current weather for a city.", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "City name, e.g. Hangzhou"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"], "description": "Temperature unit"}}, "required": ["city"]}}}
+{"type": "function", "function": {"name": "search_news", "description": "Search latest news by keyword.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "Search keyword"}, "top_k": {"type": "integer", "description": "How many results to return"}}, "required": ["query"]}}}
+{"type": "function", "function": {"name": "run_python", "description": "Execute a short Python snippet for quick calculations.", "parameters": {"type": "object", "properties": {"code": {"type": "string", "description": "Python code"}}, "required": ["code"]}}}
+</tools>
+
+For each function call, output the function name and arguments within the following XML format:
+<tool_call>{function-name}<arg_key>{arg-key-1}</arg_key><arg_value>{arg-value-1}</arg_value><arg_key>{arg-key-2}</arg_key><arg_value>{arg-value-2}</arg_value>...</tool_call><|system|>You are a careful assistant that can use tools when needed.<|user|>Hangzhou weather today, and summarize 2 latest AI news briefly.<|assistant|><think>

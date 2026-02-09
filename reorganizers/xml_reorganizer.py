@@ -78,3 +78,7 @@ class XMLReorganizer(BaseReorganizer):
         lines.append("</function>")
 
         return '\n'.join(lines)
+
+    def _get_tool_format(self) -> str:
+        """Return the tool format for XML reorganizer."""
+        return 'xml'
